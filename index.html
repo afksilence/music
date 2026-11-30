@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор плейлистов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="card">
+        <div class="eyebrow">✦ Музыкальный вайб-подбор</div>
+        <h1>Собери<br><span class="grad">свой плейлист</span></h1>
+        <p class="lead">Выбери настроение, жанры и занятие — а мы соберём подборку и объясним, почему каждый трек попал сюда.</p>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="mood">Настроение</label>
+            <select id="mood">
+              <option value="any">Любое</option>
+              <option value="happy">Весёлое</option>
+              <option value="energetic">Энергичное</option>
+              <option value="chill">Спокойное</option>
+              <option value="sad">Грустное</option>
+              <option value="focus">Сосредоточенное</option>
+              <option value="romantic">Романтичное</option>
+              <option value="dark">Мрачное</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="activity">Занятие</label>
+            <select id="activity">
+              <option value="any">Любое</option>
+              <option value="workout">Тренировка</option>
+              <option value="study">Учёба / работа</option>
+              <option value="drive">В дороге</option>
+              <option value="party">Вечеринка</option>
+              <option value="relax">Отдых</option>
+              <option value="night">Ночная прогулка</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label for="vibe">Опиши вайб своими словами</label>
+          <input id="vibe" type="text" placeholder="Например: тихий дождь, поздний вечер, без лишней суеты">
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label>Жанры</label>
+          <div class="chips" id="genreChips">
+            <div class="chip active" data-genre="pop">Pop</div>
+            <div class="chip active" data-genre="rock">Rock</div>
+            <div class="chip active" data-genre="electronic">Electronic</div>
+            <div class="chip active" data-genre="hiphop">Hip-hop</div>
+            <div class="chip active" data-genre="indie">Indie</div>
+            <div class="chip active" data-genre="rnb">R&B</div>
+            <div class="chip active" data-genre="alternative">Alternative</div>
+            <div class="chip active" data-genre="metal">Metal</div>
+            <div class="chip active" data-genre="punk">Punk</div>
+            <div class="chip active" data-genre="jazz">Jazz</div>
+            <div class="chip active" data-genre="classical">Classical</div>
+            <div class="chip active" data-genre="blues">Blues</div>
+            <div class="chip active" data-genre="soul">Soul</div>
+            <div class="chip active" data-genre="funk">Funk</div>
+            <div class="chip active" data-genre="disco">Disco</div>
+            <div class="chip active" data-genre="house">House</div>
+            <div class="chip active" data-genre="techno">Techno</div>
+            <div class="chip active" data-genre="ambient">Ambient</div>
+            <div class="chip active" data-genre="reggae">Reggae</div>
+            <div class="chip active" data-genre="country">Country</div>
+            <div class="chip active" data-genre="folk">Folk</div>
+            <div class="chip active" data-genre="latin">Latin</div>
+            <div class="chip active" data-genre="kpop">K-Pop</div>
+            <div class="chip active" data-genre="soundtrack">Soundtrack</div>
+            <div class="chip active" data-genre="chanson">Шансон</div>
+          </div>
+        </div>
+
+        <div class="range-wrap">
+          <div class="range-head"><span>Длина плейлиста</span><b><span id="lengthVal">8</span> треков</b></div>
+          <input id="length" type="range" min="4" max="12" value="8">
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="generateBtn">Сгенерировать плейлист</button>
+          <button class="ghost" id="shuffleBtn">Ещё вариант</button>
+        </div>
+      </div>
+
+      <div class="card spotlight" id="spotlight">
+        <div class="spotlight-bg" id="spotBg"></div>
+        <div class="spotlight-content">
+          <div class="spot-cover" id="spotCover"></div>
+          <div class="spot-label">Сейчас в центре</div>
+          <div class="spot-title" id="spotTitle">—</div>
+          <div class="spot-artist" id="spotArtist">Выбери трек из плейлиста</div>
+          <div class="spot-why" id="spotWhy"></div>
+          <div class="spot-meta" id="spotMeta"></div>
+          <div class="spot-links" id="spotLinks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="playlist-head">
+        <h2>Твой плейлист</h2>
+        <button class="ghost" id="copyBtn">Копировать список</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="playlist" id="playlist"></div>
+    </section>
+  </div>
+
+  <script src="index.js" defer></script>
+</body>
+</html>
